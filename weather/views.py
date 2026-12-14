@@ -1,8 +1,9 @@
+import os
 import requests
 from django.shortcuts import render
 from django.http import JsonResponse
 
-API_KEY = 'e48f1812840cb1399c2dccddedda0558'  # Remplace par ta propre clé API OpenWeatherMap
+API_KEY = os.environ.get('OPENWEATHER_API_KEY', '')  # Clé OpenWeatherMap (voir .env.example)
 
 def weather_view(request):
     return render(request, 'weather/weather.html')

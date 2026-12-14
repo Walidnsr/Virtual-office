@@ -1,11 +1,15 @@
+import os
 import requests
 from django.shortcuts import render, get_object_or_404
 from .forms import NewsSearchForm
 from .models import NewsArticle
 import urllib.parse
 
+# Clé NewsAPI lue depuis l'environnement (voir .env.example)
+NEWSAPI_KEY = os.environ.get('NEWSAPI_KEY', '')
+
 def fetch_default_news():
-    url = "https://newsapi.org/v2/everything?q=Lille&apiKey=d37c4ac4b97f4dd5bea2dd70035b7e0c"
+    url = f"https://newsapi.org/v2/everything?q=Lille&apiKey={NEWSAPI_KEY}"
     response = requests.get(url)
     
     if response.status_code == 200:
@@ -32,7 +36,7 @@ def news_view(request):
 
     if form.is_valid() and form.cleaned_data['query']:
         query = form.cleaned_data['query']
-        url = f"https://newsapi.org/v2/everything?q={query}&apiKey=d37c4ac4b97f4dd5bea2dd70035b7e0c"
+        url = f"https://newsapi.org/v2/everything?q={query}&apiKey={NEWSAPI_KEY}"
         response = requests.get(url)
         
         if response.status_code == 200:

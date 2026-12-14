@@ -1,11 +1,12 @@
+import os
 import plotly.graph_objs as go
 from plotly.offline import plot
 import requests
 from django.shortcuts import render
 from .forms import StockSearchForm
 
-# Remplace par ta clé API
-API_KEY = "87DDXWZ2HRLLRNMG"
+# Clé Alpha Vantage lue depuis l'environnement (voir .env.example)
+API_KEY = os.environ.get("ALPHAVANTAGE_API_KEY", "")
 
 def stock_view(request):
     stock_data = None
